@@ -4,11 +4,12 @@ import { join } from 'node:path'
 
 const roots = ['src', 'tests', 'deploy']
 const testFile = /(\.spec\.ts|\.test\.m?[jt]s|^test_.*\.py)$/
-// Playwright/bun/node:test modifiers, plus node:test's { skip } and { todo } options.
+// Playwright/bun/node:test modifiers (test.fail passes only while broken), plus
+// node:test's { skip } and { todo } options.
 const jsMarker =
-  /\.(only|skip|todo|fixme|skipIf|todoIf)\b|[{,]\s*(only|skip|todo)\s*:/
+  /\.(only|skip|todo|fixme|fail|skipIf|todoIf)\b|[{,]\s*(only|skip|todo)\s*:/
 const pyMarker =
-  /\bunittest\.(skip|skipIf|skipUnless|expectedFailure)\b|\bself\.skipTest\(/
+  /\bunittest\.(skip|skipIf|skipUnless|expectedFailure)\b|^\s*@(skip|skipIf|skipUnless|expectedFailure)\b|\bpytest\.mark\.(skip|skipif|xfail)\b|\bself\.skipTest\(/
 
 function* files(directory: string): Generator<string> {
   for (const name of readdirSync(directory)) {

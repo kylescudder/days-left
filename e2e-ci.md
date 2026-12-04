@@ -10,13 +10,14 @@ retained for seven days on success and failure.
 Both runs end with `tests/support/verify-results.ts`, which fails on any failed,
 skipped or flaky test, or fewer tests than its `MINIMUM_TESTS`. Unit tests use
 `scripts/verify-unit-results.ts` the same way, and `bun run test:markers` rejects
-committed `.only`, `.skip`, `.todo` or `.fixme` markers. Raise the minimums when
+committed `.only`, `.skip`, `.todo`, `.fixme` or `.fail` markers. Raise the minimums when
 adding tests.
 
 Pages may only request the site under test. Google Fonts receives an empty
 stylesheet and any other third-party request fails the test
 (`tests/support/fixtures.ts`), so real font rendering is not verified. Every test
-fixes the browser clock, so the suite keeps passing after 29 January 2027.
+that runs the page script fixes the browser clock, so the suite keeps passing
+after 29 January 2027; the no-JavaScript test checks only static markup.
 
 Run locally with Bun 1.4.4:
 
