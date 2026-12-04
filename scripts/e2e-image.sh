@@ -46,7 +46,7 @@ header /healthz | grep -qix 'cache-control: no-store' ||
   fail '/healthz is cacheable'
 header / | grep -qix "x-days-left-revision: $revision" ||
   fail 'pages do not carry the revision header'
-asset="$(curl -fsS "$base/" | grep -o -m 1 '/_astro/[^"'"'"' )]*' || true)"
+asset="$(curl -fsS "$base/" | grep -o '/_astro/[^"'"'"' )]*' | awk 'NR == 1' || true)"
 [ -n "$asset" ] || fail 'home page references no /_astro/ asset'
 header "$asset" | grep -qi '^cache-control: .*immutable' ||
   fail "$asset is not cached as immutable"
