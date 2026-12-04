@@ -8,8 +8,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "test": "bun test src/lib/countdown.test.ts",
-    "test:e2e": "playwright test",
+    "test": "rm -rf artifacts/unit && mkdir -p artifacts/unit && bun test ./src --reporter=junit --reporter-outfile=artifacts/unit/junit.xml && bun scripts/verify-unit-results.ts",
+    "test:e2e": "bun tests/support/run.ts",
+    "test:e2e:image": "bash scripts/e2e-image.sh",
+    "test:markers": "bun scripts/check-test-markers.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
