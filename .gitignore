@@ -11,3 +11,4 @@ state/
 backups/
 deploy-spool/
 __pycache__/
+artifacts/

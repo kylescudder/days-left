@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/fixtures'
 import { attachScreenshot, settle } from './support/evidence'
 
 test('counts down to the London wall-clock start of leave', async ({

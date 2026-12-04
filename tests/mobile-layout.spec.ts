@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/fixtures'
 import { attachScreenshot, settle } from './support/evidence'
 
 test('centers the complete composition on a desktop viewport', async ({
@@ -80,4 +80,32 @@ test('shows the live countdown on a phone viewport without horizontal scrolling'
       document.documentElement.clientWidth
   )
   expect(overflow).toBeLessThanOrEqual(0)
+})
+
+test('fits the celebration message on a phone once leave begins', async ({
+  page
+}, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.clock.setFixedTime(new Date('2027-01-29T16:00:01Z'))
+  await page.goto('/')
+
+  const card = page.locator('#countdown-card')
+  const message = page.locator('#countdown-date')
+  await expect(card).toHaveAttribute('data-finished', '')
+  await expect(message).toHaveText('You made it — maternity leave begins!')
+  await expect(page.getByRole('timer')).toBeHidden()
+  await settle(page)
+
+  const box = await message.boundingBox()
+  expect(box).not.toBeNull()
+  expect(box!.x).toBeGreaterThanOrEqual(0)
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390)
+
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+  await attachScreenshot(page, testInfo, 'phone-celebration-390x844')
 })

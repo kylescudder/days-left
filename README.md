@@ -8,10 +8,13 @@ An Astro countdown to Friday, 29 January 2027 at 16:00 UK time.
 bun install --frozen-lockfile
 bun run dev
 bun x astro check
-bun test src/lib/countdown.test.ts
+bun run test
 bun run build
 bun run test:e2e
 ```
+
+See [the end-to-end check](e2e-ci.md) for the browser suite, the production
+image run and the coverage checks.
 
 ## Production
 
