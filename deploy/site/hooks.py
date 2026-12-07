@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Days Left application-owned hooks for the installed deployment service."""
-from pathlib import Path
 import re
 
 import deploy_core as core
