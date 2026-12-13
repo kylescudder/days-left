@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 
 // Raise this when adding tests.
-const MINIMUM_TESTS = 13
+const MINIMUM_TESTS = 14
 
 const file = process.env.E2E_RESULTS_FILE || 'test-results/report.json'
 

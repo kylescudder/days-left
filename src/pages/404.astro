@@ -1,0 +1,57 @@
+---
+import Hedgehog from '../components/Hedgehog.astro'
+import '../styles/global.css'
+
+const eyebrowRule = 'h-px w-[34px] bg-current opacity-60'
+---
+
+<!doctype html>
+<html lang='en' class='min-w-[320px] bg-cream leading-[normal]'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width' />
+    <meta name='robots' content='noindex' />
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Caslon+Display&family=Nunito:wght@400;600;700&display=swap'
+      rel='stylesheet'
+    />
+    <title>Page not found</title>
+  </head>
+  <body class='font-sans text-ink before:pointer-events-none before:fixed before:inset-0 before:z-20 before:bg-(image:--image-paper-grain) before:opacity-24 before:mix-blend-multiply'>
+    <main class='relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(255,255,255,0.78),transparent_34%),linear-gradient(155deg,#e7ead9_0%,var(--color-cream)_40%,#eee4d4_100%)] px-6 py-16 after:absolute after:inset-x-0 after:bottom-0 after:h-2 after:bg-[repeating-linear-gradient(90deg,#8f684b_0_70px,#805d44_70px_71px)] after:opacity-65'>
+      <section
+        class='relative w-[min(100%,560px)] animate-[rise_0.8s_0.1s_both_ease-out] text-center'
+        aria-labelledby='page-title'
+      >
+        <p class='mb-5 flex items-center justify-center gap-[15px] text-[0.68rem] font-bold tracking-[0.29em] text-sage-deep uppercase'>
+          <span class={eyebrowRule}></span> Error 404{' '}
+          <span class={eyebrowRule}></span>
+        </p>
+        <h1
+          id='page-title'
+          class='font-display text-[length:clamp(3.4rem,7.2vw,5.6rem)] leading-[0.86] font-normal tracking-[-0.055em] text-brown'
+        >
+          Page not found
+        </h1>
+        <p class='mt-8 mb-[34px] text-[length:clamp(0.95rem,1.4vw,1.08rem)] leading-[1.75] text-[#687060]'>
+          There's nothing at this address.
+        </p>
+        <a
+          href='/'
+          class='inline-block rounded-[22px_6px_22px_6px] bg-sage-deep px-7 py-3.5 font-display text-[1.05rem] tracking-[0.04em] text-[#fbf7eb] shadow-[0_12px_28px_rgba(67,78,58,0.22),inset_0_0_0_1px_rgba(255,255,255,0.12)] transition-colors hover:bg-moss focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-deep'
+        >
+          Back to the countdown
+        </a>
+        <div
+          class='relative mx-auto mt-12 h-[42px] w-[70px]'
+          aria-hidden='true'
+        >
+          <Hedgehog class='inset-0 scale-78 -rotate-4 opacity-80' />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
