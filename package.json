@@ -27,7 +27,7 @@
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "husky": "9.1.7",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1"
