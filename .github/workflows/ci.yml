@@ -10,6 +10,7 @@ concurrency:
 
 jobs:
   check:
+    name: Check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -34,7 +35,7 @@ jobs:
           docker exec days-left-days-left-1 wget -qO- http://127.0.0.1:8080/ | grep -q 'Nearly there'
 
   e2e:
-    name: E2E tests
+    name: E2E
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
