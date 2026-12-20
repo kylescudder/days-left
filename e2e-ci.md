@@ -1,6 +1,6 @@
 # Pull request end-to-end check
 
-Every pull request runs the permanent browser suite in the independent `E2E tests`
+Every pull request runs the permanent browser suite in the independent `E2E`
 job in `.github/workflows/ci.yml`, twice: against `astro preview`, then against the
 production Caddy image (`scripts/e2e-image.sh`). The image run also checks
 `/healthz`, the revision header, immutable `/_astro/` caching and 404s, and always
