@@ -16,7 +16,7 @@ describe('UK wall-clock countdown', () => {
     assert.deepEqual(
       { days, hours, minutes, seconds },
       {
-        days: 136,
+        days: 128,
         hours: 23,
         minutes: 42,
         seconds: 21
@@ -24,16 +24,16 @@ describe('UK wall-clock countdown', () => {
     )
   })
 
-  test('finishes at 4pm UK time on 29 January 2027', () => {
-    const deadline = new Date('2027-01-29T16:00:00Z')
+  test('finishes at 4pm UK time on 21 January 2027', () => {
+    const deadline = new Date('2027-01-21T16:00:00Z')
 
     assert.equal(getCountdownValues(deadline).distance, 0)
   })
 
   test('counts UK winter time the same as UTC', () => {
-    // 4 December to 29 January is 56 days; noon to 4pm adds four hours.
+    // 4 December to 21 January is 48 days; noon to 4pm adds four hours.
     assert.deepEqual(units(new Date('2026-12-04T12:00:00Z')), {
-      days: 56,
+      days: 48,
       hours: 4,
       minutes: 0,
       seconds: 0
@@ -41,13 +41,13 @@ describe('UK wall-clock countdown', () => {
   })
 
   test('rolls the last whole day over into hours', () => {
-    assert.deepEqual(units(new Date('2027-01-28T16:00:00Z')), {
+    assert.deepEqual(units(new Date('2027-01-20T16:00:00Z')), {
       days: 1,
       hours: 0,
       minutes: 0,
       seconds: 0
     })
-    assert.deepEqual(units(new Date('2027-01-28T16:00:01Z')), {
+    assert.deepEqual(units(new Date('2027-01-20T16:00:01Z')), {
       days: 0,
       hours: 23,
       minutes: 59,
@@ -56,10 +56,10 @@ describe('UK wall-clock countdown', () => {
   })
 
   test('shows one second left one second before the deadline', () => {
-    const values = getCountdownValues(new Date('2027-01-29T15:59:59Z'))
+    const values = getCountdownValues(new Date('2027-01-21T15:59:59Z'))
 
     assert.equal(values.distance, 1_000)
-    assert.deepEqual(units(new Date('2027-01-29T15:59:59Z')), {
+    assert.deepEqual(units(new Date('2027-01-21T15:59:59Z')), {
       days: 0,
       hours: 0,
       minutes: 0,
@@ -68,7 +68,7 @@ describe('UK wall-clock countdown', () => {
   })
 
   test('only finishes once the final fraction of a second has passed', () => {
-    const values = getCountdownValues(new Date('2027-01-29T15:59:59.500Z'))
+    const values = getCountdownValues(new Date('2027-01-21T15:59:59.500Z'))
 
     assert.equal(values.distance, 500)
     assert.equal(values.seconds, 0)

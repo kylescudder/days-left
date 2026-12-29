@@ -17,7 +17,7 @@ const londonDateTime = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23'
 })
 
-const targetLondonWallClock = Date.UTC(2027, 0, 29, 16, 0, 0)
+const targetLondonWallClock = Date.UTC(2027, 0, 21, 16, 0, 0)
 
 function getLondonWallClockTime(date: Date): number {
   const parts = Object.fromEntries(
