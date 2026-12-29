@@ -21,5 +21,5 @@ test('an unknown address shows the page-not-found page with a way back to the co
   await expect(
     page.getByRole('heading', { level: 1, name: 'Nearly there, my love.' })
   ).toBeVisible()
-  await expect(page.locator('#days')).toHaveText('136')
+  await expect(page.locator('#days')).toHaveText('128')
 })

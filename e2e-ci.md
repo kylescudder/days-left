@@ -17,7 +17,7 @@ Pages may only request the site under test. Google Fonts receives an empty
 stylesheet and any other third-party request fails the test
 (`tests/support/fixtures.ts`), so real font rendering is not verified. Every test
 that runs the page script fixes the browser clock, so the suite keeps passing
-after 29 January 2027; the no-JavaScript test checks only static markup.
+after 21 January 2027; the no-JavaScript test checks only static markup.
 
 Run locally with Bun 1.4.4:
 

@@ -1,6 +1,6 @@
 # Days Until Leave
 
-An Astro countdown to Friday, 29 January 2027 at 16:00 UK time.
+An Astro countdown to Thursday, 21 January 2027 at 16:00 UK time.
 
 ## Development
 

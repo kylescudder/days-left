@@ -6,8 +6,8 @@ const finishedMessage = 'You made it — maternity leave begins!'
 test('ticks over the last day boundary while the page stays open', async ({
   page
 }, testInfo) => {
-  // 16:00 GMT on 28 January 2027 is exactly one day before leave starts.
-  await page.clock.setFixedTime(new Date('2027-01-28T16:00:00Z'))
+  // 16:00 GMT on 20 January 2027 is exactly one day before leave starts.
+  await page.clock.setFixedTime(new Date('2027-01-20T16:00:00Z'))
   await page.goto('/')
 
   const timer = page.getByRole('timer')
@@ -17,7 +17,7 @@ test('ticks over the last day boundary while the page stays open', async ({
   await expect(timer.locator('#seconds')).toHaveText('00')
 
   // The page's own once-a-second timer picks up the next second without a reload.
-  await page.clock.setFixedTime(new Date('2027-01-28T16:00:01Z'))
+  await page.clock.setFixedTime(new Date('2027-01-20T16:00:01Z'))
   await expect(timer.locator('#days')).toHaveText('0')
   await expect(timer.locator('#hours')).toHaveText('23')
   await expect(timer.locator('#minutes')).toHaveText('59')
@@ -29,7 +29,7 @@ test('ticks over the last day boundary while the page stays open', async ({
 test('reaches zero while the page stays open and announces it', async ({
   page
 }, testInfo) => {
-  await page.clock.setFixedTime(new Date('2027-01-29T15:59:58Z'))
+  await page.clock.setFixedTime(new Date('2027-01-21T15:59:58Z'))
   await page.goto('/')
 
   const card = page.locator('#countdown-card')
@@ -40,10 +40,10 @@ test('reaches zero while the page stays open and announces it', async ({
   await expect(card).not.toHaveAttribute('data-finished')
   await expect(status).toHaveText('')
   await expect(page.locator('#countdown-date')).toContainText(
-    'until 4:00pm on Friday, 29 January 2027'
+    'until 4:00pm on Thursday, 21 January 2027'
   )
 
-  await page.clock.setFixedTime(new Date('2027-01-29T16:00:00Z'))
+  await page.clock.setFixedTime(new Date('2027-01-21T16:00:00Z'))
   await expect(card).toHaveAttribute('data-finished', '')
   await expect(timer).toBeHidden()
   await expect(page.locator('#countdown-date')).toHaveText(finishedMessage)

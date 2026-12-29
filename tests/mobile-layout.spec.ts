@@ -86,7 +86,7 @@ test('fits the celebration message on a phone once leave begins', async ({
   page
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.clock.setFixedTime(new Date('2027-01-29T16:00:01Z'))
+  await page.clock.setFixedTime(new Date('2027-01-21T16:00:01Z'))
   await page.goto('/')
 
   const card = page.locator('#countdown-card')

@@ -25,7 +25,7 @@ for (const { timezoneId, offsetMinutes } of zones) {
       )
 
       const timer = page.getByRole('timer')
-      await expect(timer.locator('#days')).toHaveText('136')
+      await expect(timer.locator('#days')).toHaveText('128')
       await expect(timer.locator('#hours')).toHaveText('03')
       await expect(timer.locator('#minutes')).toHaveText('00')
       await expect(timer.locator('#seconds')).toHaveText('00')
